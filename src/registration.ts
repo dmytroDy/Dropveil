@@ -23,5 +23,11 @@ export function validateRegistration(data: RegistrationData): string[] {
         errors.push("Password must be at least 8 characters long");
     }
 
+    if (!data.confirmPassword) {
+        errors.push("Password confirmation is required");
+    } else if (data.password !== data.confirmPassword) {
+        errors.push("Passwords do not match");
+    }
+
     return errors;
 }
